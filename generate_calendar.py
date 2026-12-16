@@ -308,7 +308,7 @@ ANNIVERSARY_TEX_FILE = "anniversaries.tex"
 
 def anniversary_tag_coords(month: int, day: int) -> tuple[float, float]:
     first = dt.date(YEAR, month, 1)
-    start_col = (first.weekday() + 1) % 7
+    start_col = first.weekday()  # Monday-first grid: Monday is column 0
     idx = start_col + day - 1
     row, col = divmod(idx, 7)
     cellw = (285.0 - 160.0) / 7.0
@@ -395,12 +395,12 @@ def build_page(month: int, img_rel: str, last: bool) -> str:
         r"at (%.1f,189.0) {%s};" % (x1, MONTHS_EN[month - 1]))
     add(r"  \draw[accent, line width=0.6pt] (%.1f,179.0) -- (%.1f,179.0);" % (x0, x1))
 
-    # Weekday header (Sunday first)
-    weekdays = ["日", "一", "二", "三", "四", "五", "六"]
+    # Weekday header (Monday first)
+    weekdays = ["一", "二", "三", "四", "五", "六", "日"]
     for col, wd in enumerate(weekdays):
         cx = x0 + (col + 0.5) * cellw
-        color = "accent" if col in (0, 6) else "labeldark"
-        weight = r"\bfseries" if col in (0, 6) else ""
+        color = "accent" if col in (5, 6) else "labeldark"
+        weight = r"\bfseries" if col in (5, 6) else ""
         add(r"  \node[anchor=center, font=\sffamily%s\fontsize{8}{8}\selectfont, text=%s] "
             r"at (%.2f,172.3) {%s};" % (weight, color, cx, wd))
 
@@ -411,7 +411,7 @@ def build_page(month: int, img_rel: str, last: bool) -> str:
 
     # Dates
     first = dt.date(YEAR, month, 1)
-    start_col = (first.weekday() + 1) % 7
+    start_col = first.weekday()  # Monday-first grid: Monday is column 0
     ndays = calendar.monthrange(YEAR, month)[1]
     slots: list[int | None] = [None] * start_col + list(range(1, ndays + 1))
     slots += [None] * (42 - len(slots))
@@ -430,7 +430,7 @@ def build_page(month: int, img_rel: str, last: bool) -> str:
 
         if d in WORKDAYS:
             day_color = "ink"
-        elif d in OFF_DAYS or d.weekday() >= 5:
+        elif d in OFF_DAYS or d.weekday() >= 5:  # Saturday / Sunday
             day_color = "accent"
         else:
             day_color = "ink"

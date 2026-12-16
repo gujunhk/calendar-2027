@@ -9,6 +9,7 @@ A printable 2027 monthly wall calendar generated with Python + LaTeX (XeLaTeX).
 - Cover lists all 24 solar terms in season rows (spring/summer/autumn/winter) with line-drawn season icons
 - Cover includes a traditional red paper-cut zodiac sheep among blossoms (TikZ, `accent` silhouette with paper showing through the cut-outs) for 丁未 · 羊年
 - Gregorian dates, lunar dates, 24 solar terms and traditional festivals
+- Weeks start on Monday (一 二 三 四 五 六 日)
 - Mainland China statutory holidays and adjusted working days (2027 State Council notice: 国办发明电〔2026〕10号)
 - Personal anniversaries read from `input/anniversaries.json` (git-ignored) via a Python-generated LaTeX fragment, shown in the date cell and footer legend
 - 13 photos randomly sampled from `input/` (cover reuses one of the 12 when fewer than 13 images are available) and center-cropped to a full-height 148mm × 210mm panel
