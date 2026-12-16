@@ -343,4 +343,3 @@ build/
 # python
 .venv/
 __pycache__/
-main.tex

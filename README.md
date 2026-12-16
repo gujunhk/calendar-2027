@@ -9,7 +9,7 @@ A printable 2027 monthly wall calendar generated with Python + LaTeX (XeLaTeX).
 - Cover includes a line-drawn zodiac goat emblem (TikZ) for 丁未 · 羊年
 - Gregorian dates, lunar dates, 24 solar terms and traditional festivals
 - Mainland China statutory holidays and adjusted working days (2027 State Council notice: 国办发明电〔2026〕10号)
-- Personal anniversaries read from `input/anniversaries.json` (git-ignored), shown in the date cell and footer legend
+- Personal anniversaries read from `input/anniversaries.json` (git-ignored) via a Python-generated LaTeX fragment, shown in the date cell and footer legend
 - 13 photos randomly sampled from `input/` (cover reuses one of the 12 when fewer than 13 images are available) and center-cropped to a full-height 148mm × 210mm panel
 
 ## Build
@@ -28,7 +28,7 @@ Supported image formats: JPG, PNG, WebP, BMP, TIFF, HEIC/HEIF.
 Outputs:
 
 - `main.pdf` — final 13-page calendar (cover + 12 months), ready to print
-- `main.tex` — generated LaTeX source (git-ignored because it embeds anniversary labels)
+- `main.tex` — generated LaTeX source; contains only placeholder macros (`\input` of the git-ignored anniversary fragment), so it is safe to commit
 - `build/images/cover.jpg`, `build/images/month-XX.jpg` — cropped photos
 - `build/selection.json` — cover and month mapping to source images in `input/`
 
@@ -49,3 +49,4 @@ Create `input/anniversaries.json` (ignored by git) to mark personal dates in the
 - `leap` (optional, default `false`): set `true` for a leap lunar month
 - Lunar entries are converted with `sxtwl`; the date whose lunar year equals the calendar year is preferred
 - Anniversaries appear as a rose-colored tag in the day cell and are summarized in the month footer
+- Real anniversary data never enters `main.tex`: the generator converts `input/anniversaries.json` into `input/anniversaries.tex` (also git-ignored), and `main.tex` loads it through `\InputIfFileExists`. Personal data therefore lives only under `input/` and in the generated `main.pdf` (both git-ignored)
