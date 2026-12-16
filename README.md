@@ -5,6 +5,7 @@ A printable 2027 monthly wall calendar generated with Python + LaTeX (XeLaTeX).
 ## Features
 
 - 13 A4 landscape pages: a cover + 12 monthly pages (2027)
+- Plain white page background for economical printing (the warm beige `paper` tone is kept in the generator as `PAGE_BACKGROUND = "paper"`)
 - Cover lists all 24 solar terms in season rows (spring/summer/autumn/winter) with line-drawn season icons
 - Cover includes a traditional red paper-cut zodiac sheep among blossoms (TikZ, `accent` silhouette with paper showing through the cut-outs) for 丁未 · 羊年
 - Gregorian dates, lunar dates, 24 solar terms and traditional festivals

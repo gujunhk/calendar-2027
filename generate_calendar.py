@@ -37,6 +37,10 @@ PHOTO_W_MM = 148
 PHOTO_H_MM = 210
 CROP_PX = (1480, 2100)  # same 148:210 aspect ratio
 
+# Page background. Plain white keeps ink use low and matches the printer's own
+# margins; set to "paper" to restore the warm beige background.
+PAGE_BACKGROUND = "white"
+
 MONTHS_CN = ["一月", "二月", "三月", "四月", "五月", "六月",
              "七月", "八月", "九月", "十月", "十一月", "十二月"]
 MONTHS_EN = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
@@ -373,7 +377,7 @@ def build_page(month: int, img_rel: str, last: bool) -> str:
     out: list[str] = []
     add = out.append
     add(r"\begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.south west)}]")
-    add(r"  \fill[paper] (0,0) rectangle (297,210);")
+    add(r"  \fill[%s] (0,0) rectangle (297,210);" % PAGE_BACKGROUND)
     add(
         r"  \node[anchor=north west, inner sep=0pt] at (0,210) "
         r"{\includegraphics[width=%smm,height=%smm]{%s}};"
@@ -1991,7 +1995,7 @@ def build_cover_page(img_rel: str) -> str:
     out: list[str] = []
     add = out.append
     add(r"\begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.south west)}]")
-    add(r"  \fill[paper] (0,0) rectangle (297,210);")
+    add(r"  \fill[%s] (0,0) rectangle (297,210);" % PAGE_BACKGROUND)
     add(
         r"  \node[anchor=north west, inner sep=0pt] at (0,210) "
         r"{\includegraphics[width=%smm,height=%smm]{%s}};"
