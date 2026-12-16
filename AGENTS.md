@@ -29,6 +29,14 @@ When documentation needs an example, use obviously fictitious placeholder names 
 
 If a change would put real data into `main.tex`, the generator source, logs in the repository, or docs, reject the change and use the placeholder/fragment mechanism instead.
 
+## Git commit and push authorization
+
+- Do NOT run `git commit` or `git push` proactively or as part of finishing a task.
+- Only create commits or push when the user explicitly asks for it (for example, "git commit", "git commit push", or an explicit instruction to commit/push).
+- Previous commit/push requests in the same session do not authorize later commits or pushes; each request needs to be explicit.
+- Preparing and editing files, running checks, and showing `git diff` are allowed without asking, but never continue from staging to commit/push unless the user explicitly requested it.
+- Before any authorized commit or push, still run the mandatory privacy checks below; never commit or push if a check fails.
+
 ## Mandatory checks before commit and push
 
 Run these from the repository root and review the output:
