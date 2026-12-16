@@ -339,3 +339,8 @@ main.pdf
 input/*
 !input/.gitkeep
 build/
+
+# python
+.venv/
+__pycache__/
+main.tex
