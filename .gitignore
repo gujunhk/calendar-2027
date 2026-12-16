@@ -338,3 +338,4 @@ auto/*
 main.pdf
 input/*
 !input/.gitkeep
+build/
